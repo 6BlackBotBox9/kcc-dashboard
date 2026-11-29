@@ -25,8 +25,8 @@ os.makedirs('data', exist_ok=True)
 os.makedirs('models', exist_ok=True)
 
 print('---- 1. Loading data ----')
-csv_path = 'datasetsQueries/Question-Answer/questionsv4kaggle.csv'
-df = pd.read_csv(csv_path)
+csv_path = 'datasetsQueries/Question-Answer/questionsv4kaggle_cleaned.csv'
+df = pd.read_csv(csv_path, encoding='utf-8')
 print(f'Loaded {len(df)} Q&A pairs from {csv_path}')
 
 # ---- 2. Define custom agricultural noise stop-words ----

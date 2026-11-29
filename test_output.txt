@@ -1,0 +1,63 @@
+Input: सरसों में कीड़ा लग गया है
+Output: sarso me keeda lag gaya hai
+
+Input: सरसों में कीड़ा है
+Output: sarso me keeda hai
+
+Input: गेहूं में कीट लगा है
+Output: gehun me keet laga hai
+
+Input: धान में बिमारी है
+Output: dhan me bimari hai
+
+Input: टमाटर में सफेद मक्खी
+Output: tamaatar me सफेद मक्खी
+
+Input: आम में फल मक्खी
+Output: aam me phal मक्खी
+
+Input: कपास में गुलाबी सुंडी
+Output: kapaas me गुलाबी सुंडी
+
+Input: सरसों में कीड़ा लग गया है
+Output: sarso me keeda lag gaya hai
+
+Input: सरसों में कीड़ा है
+Output: sarso me keeda hai
+
+Input: गेहूं में कीट लगा है
+Output: gehun me keet laga hai
+
+Input: धान में बिमारी है
+Output: dhan me bimari hai
+
+Input: टमाटर में सफेद मक्खी
+Output: tamaatar me safed makkhi
+
+Input: आम में फल मक्खी
+Output: aam me phal makkhi
+
+Input: कपास में गुलाबी सुंडी
+Output: kapaas me gulabi sundi
+
+Input: सरसों में कीड़ा लग गया है
+Output: sarso me keeda lag gaya hai
+
+Input: सरसों में कीड़ा है
+Output: sarso me keeda hai
+
+Input: गेहूं में कीट लगा है
+Output: gehun me keet laga hai
+
+Input: धान में बिमारी है
+Output: dhan me bimari hai
+
+Input: टमाटर में सफेद मक्खी
+Output: tamaatar me safed makkhi
+
+Input: आम में फल मक्खी
+Output: aam me phal makkhi
+
+Input: कपास में गुलाबी सुंडी
+Output: kapaas me gulabi sundi
+

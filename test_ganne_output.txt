@@ -1,0 +1,13 @@
+Input: गन्ने में कीड़ा लगा है
+Output: gannaa me keeda laga hai
+
+Input: गन्ने में कीट है
+Output: gannaa me keet hai
+
+Input: गन्ने के खेत में कीड़ा
+Output: gannaa ke khet me keeda
+
+Input: गन्ना में कीड़ा
+Output: gannaa me keeda
+
+Done.

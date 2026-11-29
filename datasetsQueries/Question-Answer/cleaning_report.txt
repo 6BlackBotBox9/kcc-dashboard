@@ -1,0 +1,11 @@
+Original rows: 140409
+After exact duplicate removal: 140406
+After question deduplication: 73467
+After agricultural filter: 64626
+Removed low quality answers: 7092
+After quality filter: 57534
+After final deduplication: 57534
+Final cleaned rows: 57533
+
+Reduction: 140409 -> 57533 (41.0% retained)
+Removed: 82876 rows

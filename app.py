@@ -37,7 +37,6 @@ from streamlit_mic_recorder import mic_recorder
 from voice_recognizer import transcribe_audio_payload
 from retrieve_answer import get_best_answer
 from query_preprocessor import AgroQueryPreprocessor
-from email_service import send_ticket_email
 from sms_service import send_ticket_sms
 
 # ==========================================
@@ -261,13 +260,14 @@ with tab1:
     with col_main:
         st.subheader("1. Farmer Identification & Dispatch Details")
         
-        c_name, c_email, c_phone = st.columns(3)
+        c_name, c_phone = st.columns(2)
         with c_name:
             farmer_name = st.text_input("Farmer Name / Citizen ID", placeholder="e.g. Ramesh Kumar / UP-4412")
-        with c_email:
-            user_email = st.text_input("Email Address (for Digital Receipt)", placeholder="e.g. farmer@gmail.com")
         with c_phone:
             user_phone = st.text_input("Mobile Number (for SMS Alert)", placeholder="e.g. 9876543210")
+        
+        # Email removed - SMS only
+        user_email = ""
             
         st.markdown("**2. Enter Farmer Grievance / Query (Voice in Hindi/English or Direct Text)**")
         
@@ -350,8 +350,8 @@ with tab1:
         2. **Hindi/Hinglish ➔ English Normalizer:** Auto-translates vernacular terms (*gehu* ➔ *wheat*, *keeda* ➔ *pest insect*).
         3. **Crop-Entity Locking:** Restricts search strictly to the mentioned crop entity.
         4. **Knowledge Base Verification:** Checks query against 178k KCC records.
-        5. **Smart Notification Dispatch:**
-           - **If Query In Dataset:** Dispatches mail/SMS with the exact expert solution.
+        5. **Smart SMS Notification Dispatch:**
+           - **If Query In Dataset:** Dispatches SMS with the exact expert solution.
            - **If Query NOT In Dataset:** Escalates to KVK and delivers **KCC Toll-Free: 1800-180-1551**.
         """)
 
@@ -467,37 +467,21 @@ with tab1:
                     st.caption(f"📋 Application: {s['application_process']}")
                 st.divider()
 
-        # Multi-Channel Dispatch (Email & SMS)
-        st.markdown("### 📤 Multi-Channel Notification Dispatch")
-        d_col1, d_col2 = st.columns(2)
+        # SMS Notification Dispatch
+        st.markdown("### 📱 SMS Notification Dispatch")
         
-        with d_col1:
-            if user_email.strip():
-                with st.spinner("Dispatching email notification..."):
-                    email_sent, email_msg = send_ticket_email(user_email, farmer_name, ticket_details)
-                    if email_sent:
-                        if query_available_in_dataset:
-                            st.success(f"📧 Confirmation Email dispatched to **{user_email}** containing the **query & verified expert solution**!")
-                        else:
-                            st.warning(f"📧 Email dispatched to **{user_email}** with escalation details and **KCC Expert Helpline: {KCC_TOLL_FREE}**!")
+        if user_phone.strip():
+            with st.spinner("Sending SMS alert via Textbee gateway..."):
+                sms_sent, sms_msg = send_ticket_sms(user_phone, farmer_name, ticket_details)
+                if sms_sent:
+                    if query_available_in_dataset:
+                        st.success(f"📱 SMS alert dispatched to **{user_phone}** with **query & answer snippet**!")
                     else:
-                        st.error(f"⚠️ Email notification error: {email_msg}")
-            else:
-                st.info("ℹ️ Enter an email address to receive digital receipt.")
-                
-        with d_col2:
-            if user_phone.strip():
-                with st.spinner("Sending SMS alert via Textbee gateway..."):
-                    sms_sent, sms_msg = send_ticket_sms(user_phone, farmer_name, ticket_details)
-                    if sms_sent:
-                        if query_available_in_dataset:
-                            st.success(f"📱 SMS alert dispatched to **{user_phone}** with **query & answer snippet**!")
-                        else:
-                            st.warning(f"📱 SMS alert dispatched to **{user_phone}** containing **KCC Expert Number: {KCC_TOLL_FREE}**!")
-                    else:
-                        st.error(f"⚠️ SMS gateway error: {sms_msg}")
-            else:
-                st.info("ℹ️ Enter mobile number to receive instant SMS confirmation.")
+                        st.warning(f"📱 SMS alert dispatched to **{user_phone}** containing **KCC Expert Number: {KCC_TOLL_FREE}**!")
+                else:
+                    st.error(f"⚠️ SMS gateway error: {sms_msg}")
+        else:
+            st.info("ℹ️ Enter mobile number to receive instant SMS confirmation.")
 
 
 # -------------------------------------------------------------
